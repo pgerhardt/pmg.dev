@@ -109,21 +109,39 @@
 <aside>
 <div class="eyebrow">Workshop</div>
 <h1>Cut sheet</h1>
-<p>Choose an order and the width of your square stock. The drawings show what to keep at each cut.</p>
+<p>Choose an order and stock width to make a cutting plan or 3D print the pieces.</p>
 <div id="presets" aria-label="Preset orders"><button aria-label="Order 1">1</button><button aria-label="Order 2">2</button><button aria-label="Order 3">3</button><button aria-label="Order 4">4</button><button aria-label="Order 5">5</button><button aria-label="Order 6">6</button></div>
 <form id="cutForm">
 <label>Order<input id="cutOrder" type="number" required min="1" max="1000" step="1" value="1"></label>
 <label>Stock width (mm)<input id="cutWidth" type="number" required min="0.1" max="1000" step="0.01" value="10"></label>
 <button type="submit">View sheet</button>
 </form>
+<div id="cutSummary" aria-live="polite"></div>
+<div id="cutModes" role="group" aria-label="Output format">
+<button id="paperMode" aria-pressed="true" aria-controls="paperOutput"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Paper / PDF</button>
+<button id="stlMode" aria-pressed="false" aria-controls="stlOutput"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D print / STL</button>
+</div>
+<div id="paperOutput">
 <label class="paperControl">Paper size
 <select id="paperSize" aria-label="Paper size"></select>
 </label>
 <p id="paperDetails"></p>
-<div id="cutSummary" aria-live="polite"></div>
 <div id="printRow"><button id="printCuts">Print</button><a id="presetPDF" download>Download PDF</a><button id="makePDF" hidden>Download PDF</button><span role="status" id="pdfStatus"></span></div>
 <p id="customNote" hidden>Orders above 6 follow the same stock rules. The animated solver covers orders 1–6.</p>
 <details><summary>Ready-made PDFs · <span id="presetSize">A4</span> · 10 mm stock</summary><a id="pdf1" href="sheets/order-1.pdf" download="Great-Pagoda-Order-1.pdf">Order 1 · 3 bars ↓</a><a id="pdf2" href="sheets/order-2.pdf" download="Great-Pagoda-Order-2.pdf">Order 2 · 9 bars ↓</a><a id="pdf3" href="sheets/order-3.pdf" download="Great-Pagoda-Order-3.pdf">Order 3 · 19 bars ↓</a><a id="pdf4" href="sheets/order-4.pdf" download="Great-Pagoda-Order-4.pdf">Order 4 · 33 bars ↓</a><a id="pdf5" href="sheets/order-5.pdf" download="Great-Pagoda-Order-5.pdf">Order 5 · 51 bars ↓</a><a id="pdf6" href="sheets/order-6.pdf" download="Great-Pagoda-Order-6.pdf">Order 6 · 73 bars ↓</a></details>
+</div>
+<div id="stlOutput" hidden>
+<div class="stlOptions">
+<label>Pieces<select id="stlPart"></select></label>
+<label>Notch allowance<select id="stlGap" aria-describedby="stlHint">
+<option value="0">Exact</option><option value="0.1">0.10 mm</option><option value="0.15">0.15 mm</option><option value="0.2">0.20 mm</option><option value="0.25">0.25 mm</option>
+</select></label>
+</div>
+<p id="stlDetails"></p>
+<button id="saveSTL">Download STL pack</button>
+<span role="status" id="stlStatus"></span>
+<p id="stlHint"></p>
+</div>
 </aside>
 <div id="sheetViewer">
 <div id="sheetTools" role="group" aria-label="Drawing controls">
