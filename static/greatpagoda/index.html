@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Pagoda · Paul Michael Gerhardt</title>
+<meta name="description" content="A two-minute, interactive 3D tour of a 51-piece wooden puzzle. See why 110,592 ways to fit the bars together yield just 15,360 that slide apart.">
+<link rel="canonical" href="https://pmg.dev/greatpagoda/">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="image" href="frames/000.webp">
+<link rel="preload" as="font" type="font/ttf" crossorigin href="fonts/serif.ttf">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="https://pmg.dev/"><img src="mark.svg" width="32" height="34" alt="">pmg.dev</a>
+<nav><button id="about">About</button><a class="paper" href="paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Read the paper</a></nav></header>
+<main>
+<section id="copy">
+<div class="eyebrow" id="label">Interactive essay</div>
+<h1 id="title">The Great <br>Pagoda</h1>
+<p id="text">There are <b>110,592</b> ways to fit 51 wooden bars together. How many come apart if you can only slide the pieces?</p>
+<div class="transport"><button id="play"><svg viewBox="0 0 20 20"><path d="M4 2.8v14.4L17 10Z"/></svg><span>Play story</span></button><span id="clock">2 min</span><button id="restart" aria-label="Restart story" title="Restart story" hidden><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button></div>
+</section>
+<section id="stage" aria-label="Interactive 3D illustration">
+<div id="model" tabindex="0" aria-label="Drag or use the left and right keys to rotate the wooden puzzle"><img id="frame" src="frames/000.webp" alt="A diamond-shaped wooden puzzle with the red key near the top." draggable="false"></div>
+<div id="hint"><svg viewBox="0 0 24 24"><path d="M7 8c-3 1-5 2-5 4 0 3 5 5 10 5s10-2 10-5c0-2-2-3-5-4M7 5v6M4 8l3-3 3 3"/><ellipse cx="12" cy="12" rx="3" ry="9"/></svg><span>Drag to rotate</span></div>
+<button id="expand" aria-label="Enlarge illustration" title="Enlarge illustration"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+</section>
+</main>
+<footer>
+<input type="range" id="seek" min="0" max="120" step=".1" value="0" aria-label="Story time">
+<nav id="chapters" aria-label="Chapters">
+<button aria-current="step"><img src="000.webp" alt=""><span><small>01</small>The puzzle</span></button>
+<button><img src="106.webp" alt=""><span><small>02</small>The layout</span></button>
+<button><img src="112.webp" alt=""><span><small>03</small>The key</span></button>
+<button><img src="205.webp" alt=""><span><small>04</small>The release</span></button>
+<button><img src="351.webp" alt=""><span><small>05</small>The answer</span></button>
+</nav></footer>
+<dialog id="info"><button id="close" aria-label="Close">×</button><div class="eyebrow">About this essay</div><h2>The Great Pagoda</h2>
+<p>Paul Michael Gerhardt’s paper asks which arrangements of notched wooden bars can actually come apart. This two-minute tour follows the 51-piece version.</p>
+<p>The paper also gives shortest solutions and explains why flipping two bars can save a move. The illustrations use its 3D geometry. The exploded view shows how the parts fit. The opening sequence follows a checked path, then shows one group at a time as the puzzle splits.</p>
+<p>BurrTools independently checked the paper’s slide-only count twice. The model allows groups to move along the three axes. A separate calculation tests a quarter-turn of the key with extra clearance.</p>
+<a href="paper.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a> <a href="evidence.zip" download>Download solver records (ZIP)</a></dialog>
+<script src="story.js" defer></script>
+</body></html>
