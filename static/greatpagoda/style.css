@@ -387,3 +387,179 @@ body.playingBoard{min-height:645px}
  .benchOpts label,.benchOpts button,#clearPlay{height:34px}
 }
 @media(max-width:355px){.playingBoard #playOrder{font-size:.71rem}}
+
+/* Playback stays available when the illustration occupies the screen. */
+#largeControls{display:none}
+body.enlarged{overflow:hidden}
+.large #largeControls{display:flex;align-items:center;gap:14px;position:absolute;bottom:4vh;left:4vw}
+#largePlay{min-width:112px;padding:11px 16px;border-radius:28px;background:var(--accent);color:white;font-weight:650}
+#largeProgress{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#stage.large #model{inset:6% 0 max(9%,68px)}
+#stage.large #hint{display:none}
+#stage.large #steps{right:4vw;top:1.5vh}
+#stage.large #home{right:calc(4vw + 52px)}
+#stage.large #home,#stage.large #expand{bottom:4vh;width:42px;height:42px}
+#steps button{border-radius:50%}
+#steps button:hover:enabled{background:#eae7df}
+#guide .moveControls button{white-space:nowrap}
+#guide #forwardStep{min-width:9.3em}
+#guide #backStep{min-width:42px}
+#guide #animateMove{min-width:0}
+#guide .guideNote{row-gap:6px}
+#guide #pieceName{flex-basis:100%;min-height:1.4em}
+#guide .guideNote label{min-height:26px}
+#scrub,#seek{touch-action:pan-y}
+@media(max-width:950px){
+ #guide .moveControls{gap:6px}
+ #guide .moveControls button{padding-inline:10px}
+ #guide #forwardStep{min-width:8.6em}
+}
+@media(max-width:375px){
+ #guide .moveControls button{padding-inline:8px;font-size:.83rem}
+ #guide #backStep{min-width:36px}
+ #guide #forwardStep{min-width:8.3em}
+ #largePlay{min-width:0;padding-inline:10px;font-size:.86rem}
+ #largeProgress{font-size:.75rem}
+ .large #largeControls{gap:7px}
+}
+@media(max-width:740px){
+ .guided #hint{left:0;transform:none;gap:5px;font-size:.74rem}
+ #stage.large #model{inset:48px 0 76px}
+ #steps button{width:37px;height:37px}
+ #guide #pieceName{font-size:.78rem}
+}
+@media(max-width:355px){body:not(.playingBoard) .brand{font-size:0;gap:0}}
+/* Keep transport, order thumbnails, and model together on short screens. */
+@media(min-width:540px) and (max-height:650px){
+ body:not(.playingBoard):not(.cutting){width:95%;min-height:max(320px,100dvh);grid-template-rows:43px minmax(0,1fr) auto}
+ body:not(.playingBoard):not(.cutting) header{display:flex;height:43px;padding:0}
+ body:not(.playingBoard):not(.cutting) .brand{font-size:1rem}
+ body:not(.playingBoard):not(.cutting) .brand img{width:24px}
+ body:not(.playingBoard):not(.cutting) .paper{font-size:0;gap:0;padding:5px}
+ body:not(.playingBoard):not(.cutting) #tabs{height:100%;width:auto;margin:0 auto;gap:10px;font-size:.82rem}
+ body:not(.playingBoard) main{grid-template-columns:44% minmax(0,1fr);grid-template-rows:1fr;min-height:0;gap:12px;padding:6px 0 10px}
+ body:not(.playingBoard) #stage{min-height:0}
+ body:not(.playingBoard) #stage:not(.large) #model{inset:29px 0 33px}
+ body:not(.playingBoard) #stage:not(.large) #steps{top:0}
+ body:not(.playingBoard) #stage:not(.large) :is(#home,#expand,#steps button){width:31px;height:31px}
+ body:not(.playingBoard) #stage:not(.large) #home{right:38px}
+ body:not(.playingBoard) #hint{left:0;transform:none;font-size:.7rem}
+ body:not(.playingBoard) footer{padding:10px 0 6px}
+ body:not(.playingBoard) :is(#orders,#chapters) button{font-size:.76rem;flex-direction:row;gap:4px}
+ body:not(.playingBoard) :is(#orders,#chapters) img{width:clamp(30px,9vh,48px)}
+ body:not(.playingBoard) :is(#orders,#chapters) small{font-size:.61rem;margin:0}
+ body:not(.playingBoard) #orders small{display:block}
+ #copy,#guide{padding:0;width:100%}
+ #copy .eyebrow{font-size:.65rem}
+ #copy h1{font-size:clamp(2.2rem,10vh,4.4rem);margin:9px 0}
+ #copy h1.inner{font-size:clamp(1.7rem,7.8vh,3.4rem)}
+ #copy p,#instruction{font-size:clamp(.84rem,3.7vh,1rem);line-height:1.34;max-width:none}
+ #copy .transport{margin-top:10px;gap:8px}
+ #copy #play{font-size:.86rem;padding:9px 13px;gap:4px}
+ #clock,#speed{font-size:.775rem}
+ #guide .switch button{font-size:.79rem;padding:5px 12px}
+ #guide .guideMeta{margin-top:7px;padding-bottom:4px}
+ #guide :is(#orderName,#jump){font-size:.72rem;letter-spacing:0}
+ #guide #action{font-size:clamp(1.5rem,6.5vh,2.5rem);margin:6px 0}
+ #guide #instruction{min-height:3.95em}
+ #guide .moveControls{margin-top:6px;gap:5px;font-size:.8rem}
+ #guide .moveControls button{padding:7px 9px}
+ #guide #scrub{margin:6px 0 2px}
+ #guide .guideNote,#guide #pieceName{font-size:.73rem;line-height:1.2}
+ #guide .guideNote{row-gap:0}
+ #guide .guideNote label{min-height:22px}
+}
+@media(min-width:540px) and (max-width:700px) and (max-height:650px){
+ body:not(.playingBoard) main{grid-template-columns:49% minmax(0,1fr);gap:7px}
+ body:not(.playingBoard) :is(#orders,#chapters) button{font-size:.69rem}
+ #guide #backStep{min-width:30px}
+ #guide .moveControls button{font-size:.76rem;padding-inline:6px}
+ #copy #play{padding-inline:9px}
+ #copy .transport{gap:6px}
+ #copy #speed{padding-inline:2px}
+ #copy #clock{font-size:.7rem}
+}
+@media(min-width:540px) and (max-height:360px){
+ body:not(.playingBoard) :is(#orders,#chapters) img,#copy .eyebrow{display:none}
+ body:not(.playingBoard) :is(#orders,#chapters) button{min-height:26px}
+ #guide #instruction,#copy p{font-size:.78rem}
+ #guide .guideMeta,#guide #scrub{margin-top:3px}
+ #guide #action{margin:3px 0;font-size:1.35rem}
+ #guide .guideNote,#guide #pieceName{font-size:.68rem}
+}
+/* The interactive sheet viewport is separate from the A4 print layout. */
+#sheetViewer{min-width:0;max-width:920px;scroll-margin-top:10px}
+#sheetTools{display:flex;align-items:center;gap:6px;margin-bottom:12px;position:sticky;top:0;z-index:1;background:var(--bg);padding-block:6px}
+#sheetTools :is(button,select){background:transparent;border:1px solid #cec8bc;border-radius:20px;height:37px;min-width:37px;color:var(--ink);font:600 .88rem DM;cursor:pointer}
+#sheetTools button:not(#fitSheet){font:500 1.32rem DM}
+#sheetTools button:disabled{cursor:default}
+#sheetTools button:hover:enabled{border-color:var(--accent);color:var(--accent)}
+#sheetTools select{padding:0 8px;max-width:40%}
+#sheetTools select:disabled{color:var(--muted);opacity:1;border:none;appearance:none;text-align:center;cursor:default}
+#sheetTools #zoomOut{margin-left:auto}
+#fitSheet{width:58px}
+@media screen{
+ #drawings{background:white;box-shadow:0 4px 22px #40372714}
+ #drawings svg{margin:0;box-shadow:none;width:var(--drawing-width,100%)}
+ #drawings.magnified{overflow:auto;max-height:75dvh;cursor:grab;user-select:none}
+ #drawings.magnified:active{cursor:grabbing}
+}
+@media(max-width:390px){
+ #sheetTools{gap:4px}
+ #sheetTools :is(button,select){font-size:.78rem;min-width:33px}
+ #sheetTools select{padding:0 2px;min-width:0}
+ #fitSheet{width:46px}
+}
+@media print{
+ #sheetTools{display:none}
+ body.cutting #sheetViewer{max-width:none;width:100%;margin:0;padding:0}
+}
+#narrative{display:grid;grid-template-columns:minmax(0,1fr)}
+.storyPanel{grid-area:1/1;align-self:end;visibility:hidden}
+.storyPanel.showing{visibility:visible}
+#play{justify-content:center;min-width:9.7em}
+@media(max-width:950px){#play{min-width:8.3em}}
+@media(max-width:375px),(min-width:540px) and (max-width:700px) and (max-height:650px){
+ #copy #play{min-width:7.6em;font-size:.8rem;padding-inline:7px}
+ #copy .transport{gap:6px}
+}
+@media(min-width:540px) and (max-height:360px){
+ body.guided:not(.playingBoard) main{padding:3px 0}
+ body.guided:not(.playingBoard) footer{padding:3px 0}
+ #guide #instruction{min-height:3.5em}
+ #guide .moveControls{margin-top:3px}
+ #guide .guideNote{gap:3px}
+ #guide .guideNote label+label{margin-left:1px}
+ #guide #pieceName{flex-basis:auto}
+ #guide .guideNote input{margin:0}
+}
+@media(max-width:539px) and (max-height:790px){
+ body:not(.playingBoard) main{grid-template-rows:auto minmax(200px,1fr);padding:10px 0;gap:3px}
+ body:not(.playingBoard) #stage{min-height:200px}
+ body:not(.playingBoard) #stage:not(.large) #model{inset:31px 0}
+ body:not(.playingBoard) footer{padding:8px 0 9px}
+ #copy p,#guide #instruction{font-size:.91rem;line-height:1.35}
+ #copy h1,#guide #action{margin:7px 0}
+ #copy .transport,#guide .guideMeta,#guide .moveControls{margin-top:6px}
+ #guide #instruction{min-height:3.9em}
+ #guide .guideMeta{padding-bottom:3px}
+ #guide #scrub{margin:6px 0 0}
+ #guide .guideNote{gap:3px;font-size:.74rem}
+ #guide #pieceName{flex-basis:auto;font-size:.72rem}
+ #guide .guideNote label+label{margin-left:3px}
+ #guide .guideNote input{margin:0}
+ #guide .guideNote label{min-height:23px}
+}
+@media(max-width:539px) and (max-height:685px){
+ #orders img,#chapters img{display:none}
+ #orders button,#chapters button{min-height:34px}
+ #orders small{margin:0}
+ #guide #action{font-size:1.55rem}
+ #guide #instruction{font-size:.86rem}
+ #copy .eyebrow{display:none}
+}
+@media(min-width:741px) and (max-width:1090px) and (min-height:651px){
+ #guide .moveControls{font-size:.88rem;gap:6px}
+ #guide .moveControls button{padding-inline:10px}
+ #guide #forwardStep{min-width:8.6em}
+}
