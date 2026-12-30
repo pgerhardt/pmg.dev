@@ -13,7 +13,7 @@
 </head>
 <body>
 <header><a class="brand" href="https://pmg.dev/"><img src="mark.svg" width="32" height="34" alt="">pmg.dev</a>
-<nav id="tabs" aria-label="Explore"><a href="#story" aria-current="page">Story</a><a href="#solver">Solver</a><a href="#cut-sheet">Cut sheet</a></nav>
+<nav id="tabs" aria-label="Explore"><a href="#story" aria-current="page">Story</a><a href="#solver">Solver</a><a href="#cut-sheet">Cut sheet</a><a href="#playground">Playground</a></nav>
 <nav><button id="about">About</button><a class="paper" href="paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Read the paper</a></nav></header>
 <main>
 <section id="copy">
@@ -26,9 +26,21 @@
 <div class="switch"><button id="inward">Build</button><button id="outward">Take apart</button></div>
 <div class="guideMeta"><span id="orderName"></span><select id="jump" aria-label="Jump to step"></select></div>
 <div aria-live="polite"><h1 id="action"></h1><p id="instruction"></p></div>
-<div class="moveControls"><button id="backStep" aria-label="Previous step">←</button><button id="animateMove">Play move</button><button id="forwardStep">Next →</button></div>
+<div class="moveControls"><button id="backStep" aria-label="Previous step">←</button><button id="animateMove" hidden>Replay move</button><button id="forwardStep">Play next move</button></div>
 <input type="range" min="0" max="1000" value="0" id="scrub" aria-label="Move progress">
 <div class="guideNote"><span id="pieceName"></span><label><input type="checkbox" id="fitAll" checked> Fit all moves</label><label><input type="checkbox" id="ghost"> X-ray</label></div>
+</section>
+<section id="workbench" hidden aria-label="Build a pagoda">
+<div class="benchHead"><select id="playOrder" aria-label="Playground order"><option value="1">Order 1 · 3 pieces</option><option value="2">Order 2 · 9 pieces</option><option value="3">Order 3 · 19 pieces</option><option value="4">Order 4 · 33 pieces</option><option value="5">Order 5 · 51 pieces</option><option value="6">Order 6 · 73 pieces</option></select><span id="playCount"></span></div>
+<div class="gauge"><div id="meter"></div></div>
+<div class="eyebrow">Playground</div>
+<h1 id="playTitle"></h1>
+<p id="playNote" aria-live="polite"></p>
+<div id="placement"><div class="slotPicker"><button id="prevSlot" aria-label="Previous position">‹</button><span id="where"></span><button id="nextSlot" aria-label="Next position">›</button></div>
+<button id="rotatePlay">Turn</button></div>
+<div class="benchActions"><button id="put">Place bar</button><button id="tip">Hint</button><button id="cancelPick" hidden>Cancel</button>
+<button id="undoPlay" title="Undo (Z)" aria-label="Undo">↶</button><button id="redoPlay" title="Redo (Y)" aria-label="Redo">↷</button><button id="clearPlay">Clear</button></div>
+<div class="benchOpts"><label><input type="checkbox" id="targets" checked> Ends</label><label><input type="checkbox" id="showShape" checked> Shape</label><label><input type="checkbox" id="playXray"> X-ray</label><button id="playHelp">How to play</button></div>
 </section>
 <section id="stage" aria-label="Interactive 3D illustration">
 <div id="model" tabindex="0" aria-label="Drag or use the left and right keys to rotate the wooden puzzle"></div>
@@ -54,7 +66,8 @@
 <button><img src="p33.webp" alt=""><span><small>Order 4</small>33 pieces</span></button>
 <button><img src="p51.webp" alt=""><span><small>Order 5</small>51 pieces</span></button>
 <button><img src="p73.webp" alt=""><span><small>Order 6</small>73 pieces</span></button>
-</nav></footer>
+</nav>
+<section id="inventory" hidden aria-label="Inventory"><div class="trayHead"><b>Inventory</b><span>Tap or drag a bar</span><button id="trayLeft" aria-label="Scroll inventory left">←</button><button id="trayRight" aria-label="Scroll inventory right">→</button></div><div id="tray"></div></section></footer>
 <section id="cutPage" hidden aria-label="Cut sheet generator">
 <aside>
 <div class="eyebrow">Workshop</div>
@@ -71,6 +84,12 @@
 <p id="customNote" hidden>Orders above 6 follow the same stock rules. The animated solver covers orders 1–6.</p>
 <details><summary>Ready-made PDFs · 10 mm stock</summary><a id="pdf1" href="sheets/order-1.pdf" download="Great-Pagoda-Order-1.pdf">Order 1 · 3 bars ↓</a><a id="pdf2" href="sheets/order-2.pdf" download="Great-Pagoda-Order-2.pdf">Order 2 · 9 bars ↓</a><a id="pdf3" href="sheets/order-3.pdf" download="Great-Pagoda-Order-3.pdf">Order 3 · 19 bars ↓</a><a id="pdf4" href="sheets/order-4.pdf" download="Great-Pagoda-Order-4.pdf">Order 4 · 33 bars ↓</a><a id="pdf5" href="sheets/order-5.pdf" download="Great-Pagoda-Order-5.pdf">Order 5 · 51 bars ↓</a><a id="pdf6" href="sheets/order-6.pdf" download="Great-Pagoda-Order-6.pdf">Order 6 · 73 bars ↓</a></details>
 </aside><div id="drawings"></div></section>
+<dialog id="how"><button id="closeHow" aria-label="Close instructions">×</button><div class="eyebrow">Playground</div><h2>Build a pagoda</h2>
+<p>Fit every bar inside the stepped shape. Tap any piece in the inventory, or drag it onto the model to snap it into place. The number beside it tells you how many are left.</p>
+<p>With a bar selected, tap a pale square to put one end there, or use ‹ and › to cycle through positions. X, Y and Z name the three directions. Turn cycles through the distinct ways the notches can face.</p>
+<p>Tap the teal preview or choose Place bar. Orange means two pieces overlap. Tap a placed bar to return it to the tray. Drag to orbit, or turn on X-ray to see inside.</p>
+<p>Hint looks for a complete fit from your current position. Pieces snap into place here. For a physical sequence of slides and turns, open Solver.</p>
+<p>Use [ and ] for positions, R to turn, Enter to place, H for a hint, and Z and Y to undo and redo. This browser remembers each order when local storage is available.</p></dialog>
 <dialog id="info"><button id="close" aria-label="Close">×</button><div class="eyebrow">About this essay</div><h2>The Great Pagoda</h2>
 <p>Paul Michael Gerhardt’s paper asks which arrangements of notched wooden bars can actually come apart. Start with three bars and work up to 51. Drag to rotate, scroll to zoom, or slow the story to study a move. The comma and period keys step backward and forward.</p>
 <p>The paper also gives shortest solutions and explains why flipping two bars can save a move. The illustrations use its 3D geometry. The exploded views are diagrams. Each disassembly follows a collision-checked path, and each rebuild retraces it. In larger puzzles, removed bars fade from view. The three-piece key has slightly trimmed ends so it can turn.</p>
