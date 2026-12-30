@@ -1,0 +1,33 @@
+name: Publish existing gh-pages snapshot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          persist-credentials: false
+      - name: Verify static site before publication
+        run: |
+          test "$(cat CNAME)" = pmg.dev
+          for page in index.html basement/index.html om606/index.html greatpagoda/index.html greatpagoda/story.js; do
+            test -s "$page"
+          done
+          grep -q '#solver' greatpagoda/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+          include-hidden-files: true
+      - uses: actions/deploy-pages@v5
+        id: deploy
