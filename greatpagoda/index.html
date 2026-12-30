@@ -31,7 +31,6 @@
 <div class="guideNote"><span id="pieceName"></span><label><input type="checkbox" id="fitAll" checked> Fit all moves</label><label><input type="checkbox" id="ghost"> X-ray</label></div>
 </section>
 <section id="workbench" hidden aria-label="Build a pagoda">
-<canvas id="skyWorld" aria-hidden="true"></canvas>
 <div id="quest"><img id="goalModel" alt=""><div><select id="playOrder" aria-label="Playground order"><option value="1">Order 1 · 3 pieces</option><option value="2">Order 2 · 9 pieces</option><option value="3">Order 3 · 19 pieces</option><option value="4">Order 4 · 33 pieces</option><option value="5">Order 5 · 51 pieces</option><option value="6">Order 6 · 73 pieces</option></select><div class="gauge"><div id="meter"></div></div><span id="playCount"></span></div></div>
 <div class="tools">
 <button id="undoPlay" title="Undo (Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8"/></svg></button>
@@ -40,8 +39,8 @@
 <button id="playHelp" title="How to play" aria-label="How to play">?</button>
 </div>
 <div class="benchOpts">
-<label title="Show snap points"><input type="checkbox" id="targets" checked><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></svg>Ends</label>
-<label title="Show target shape"><input type="checkbox" id="showShape" checked><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Shape</label>
+<label title="Show snap points"><input type="checkbox" id="targets" autocomplete="off"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></svg>Ends</label>
+<label title="Show target shape"><input type="checkbox" id="showShape" autocomplete="off"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Shape</label>
 <label title="See through placed bars (X)"><input type="checkbox" id="playXray"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>X-ray</label>
 <button id="resetCam" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v11h14V10M10 21v-7h4v7"/></svg>View</button>
 <button id="clearPlay" title="Clear build (undoable)"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Clear</button>
@@ -99,7 +98,7 @@
 </aside><div id="drawings"></div></section>
 <dialog id="how"><button id="closeHow" aria-label="Close instructions">×</button><div class="eyebrow">Playground</div><h2>Build a pagoda</h2>
 <p>Fit every bar inside the stepped shape. Pick a bar on the bottom row, or press its number. Finish an order to earn a star in the order menu. Drag it onto the shape to snap it into place. The number beside it tells you how many are left.</p>
-<p>Point at a glowing cube to aim, then click to place. On touchscreens, tap a cube to aim and tap the bar to place it. Use ‹ and › for precise positioning. X, Y and Z name the three directions. Turn cycles through the distinct ways the notches can face.</p>
+<p>Use ‹ and › to position the bar. Turn on Ends to aim at a snap point with your mouse or finger. Shape shows the target outline on orders 2–6. X, Y and Z name the three directions. Turn cycles through the distinct ways the notches can face.</p>
 <p>Tap the teal preview or choose Place bar. Orange means two pieces overlap. Right-click to remove a bar, or tap it and choose Return to tray. Drag to orbit, or turn on X-ray to see inside.</p>
 <p>Hint looks for a complete fit from your current position. Pieces snap into place here. For a physical sequence of slides and turns, open Solver.</p>
 <p>Press Escape to put down your preview. Use [ and ] for positions, R to turn, Space to place, H for a hint, X for X-ray, and Z and Y to undo and redo. This browser remembers each order when local storage is available.</p></dialog>

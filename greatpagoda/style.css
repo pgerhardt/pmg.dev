@@ -224,15 +224,14 @@ button:disabled{opacity:.35;cursor:default}
 #forwardStep:hover{background:#923215}
 #animateMove:hover{color:var(--accent)}
 @media(max-width:950px){.moveControls{gap:6px}.moveControls button{padding-inline:11px}#forwardStep{min-width:5.8em}}
-/* Sky workshop */
-body.playingBoard{--navy:#203951;--rim:#1a334b;--cream:#fff9e7;--sun:#ffd25c;--mint:#83ecd2;width:100%;max-width:none;grid-template-rows:auto minmax(0,1fr) auto;min-height:100svh;height:100dvh;min-height:640px;position:relative;isolation:isolate;background:#b7e4f4;color:var(--navy)}
+/* Playground */
+body.playingBoard{--navy:#203951;--rim:#1a334b;--cream:#fff9e7;--sun:#ffd25c;--mint:#83ecd2;width:100%;max-width:none;grid-template-rows:auto minmax(0,1fr) auto;min-height:100svh;height:100dvh;min-height:640px;position:relative;isolation:isolate;background:var(--bg);color:var(--navy)}
 .playingBoard header{background:#fffdf5;box-shadow:0 3px 0 #29486838;height:66px;padding:0 4%;border:0;z-index:4}
 .playingBoard main{position:static;display:block;min-height:0;padding:0}
 #workbench{display:contents}
-#skyWorld{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 .playingBoard #stage{position:absolute;inset:calc(67px + 5vh) 0 218px;height:auto;min-height:0;z-index:0}
 .playingBoard #model{inset:0}
-.playingBoard #model:before{width:32%;bottom:-2%;height:10%;left:34%;background:radial-gradient(ellipse,#2a5c7759,transparent 67%)}
+.playingBoard #model:before{width:32%;bottom:-2%;height:10%;left:34%;background:radial-gradient(ellipse,#50361d38,transparent 67%)}
 .playingBoard #home,.playingBoard #expand,.playingBoard #hint{display:none}
 #quest,.tools,.benchOpts,#gameDock,#celebrate{position:absolute;z-index:2}
 #quest,.tools,.benchOpts,.benchActions,#inventory,#readout{display:flex;align-items:center}
@@ -314,11 +313,6 @@ body.playingBoard{min-height:645px}
 #quest.won{background:#fff3c1}
 #quest.won .gauge{background:#f7b937}
 #quest.won #meter{background:#edac26}
-#skyWorld[data-order="2"]{filter:hue-rotate(-12deg) saturate(1.08)}
-#skyWorld[data-order="3"]{filter:hue-rotate(17deg)}
-#skyWorld[data-order="4"]{filter:sepia(.19) saturate(1.45)}
-#skyWorld[data-order="5"]{filter:hue-rotate(-18deg) saturate(1.1)}
-#skyWorld[data-order="6"]{filter:hue-rotate(28deg) saturate(1.24)}
 #workbench button:focus-visible,#tray button:focus-visible{outline:3px solid #fff;outline-offset:1px}
 @media(max-width:850px){.playingBoard .tools button{width:37px}}
 @media(max-width:650px){.playingBoard .tools button{width:32px}.playingBoard .tools{gap:5px}#playOrder{max-width:140px}}
