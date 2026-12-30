@@ -251,8 +251,8 @@ body.playingBoard{--navy:#203951;--rim:#1a334b;--cream:#fff9e7;--sun:#ffd25c;--m
 .benchOpts label:has(:checked),.tools [aria-pressed=true]{background:var(--mint)}
 .benchOpts label:has(:focus-visible){outline:3px solid white}
 #workbench button:disabled{opacity:.65;cursor:default}
-#workbench button:not(:disabled):hover,.benchOpts label:hover{filter:brightness(1.06);transform:translateY(-1px)}
-#workbench button:not(:disabled):active,.benchOpts label:active{transform:translateY(3px);box-shadow:0 1px var(--rim)}
+#workbench button:not(:disabled):hover,.benchOpts label:hover{filter:brightness(1.05)}
+#workbench button:not(:disabled):active,.benchOpts label:active{filter:brightness(.96);box-shadow:0 2px var(--rim)}
 #gameDock{bottom:125px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:12px;width:min(94%,680px);pointer-events:none}
 #readout{background:#183047eb;border:0;box-shadow:0 3px #15294052;color:#fff;gap:10px;padding:8px 15px;border-radius:9px;font-size:.89rem;text-align:center;max-width:100%}
 #playTitle{font:800 .92rem DM;white-space:nowrap;letter-spacing:0;color:var(--sun);margin:0}
@@ -318,3 +318,72 @@ body.playingBoard{min-height:645px}
 @media(max-width:650px){.playingBoard .tools button{width:32px}.playingBoard .tools{gap:5px}#playOrder{max-width:140px}}
 @media(max-width:390px){#goalModel{display:none}.playingBoard .tools button{width:30px}#playOrder{max-width:132px}}
 @media(max-height:730px) and (min-width:651px){.benchOpts{gap:7px}.benchOpts label,.benchOpts button,#clearPlay{height:43px}.playingBoard #stage{top:91px;bottom:210px}}
+/* Keep the same targets under the pointer between picking and placing. */
+#put{min-width:8em}
+#rotatePlay{min-width:7.4em}
+#where,#rotatePlay{font-variant-numeric:tabular-nums}
+#dragIcon{position:fixed;top:-68px;left:-44px;z-index:6;width:88px;height:54px;pointer-events:none;filter:drop-shadow(0 6px 5px #21344740)}
+#dragIcon svg{width:100%;height:100%;overflow:visible}
+#dragIcon polygon{fill:#f5c18a;stroke:#795335}
+#dragIcon polygon:nth-child(3n+2){fill:#ffe0b2}
+#dragIcon polygon:nth-child(3n){fill:#ba744a}
+.playingBoard #model:active{cursor:grabbing!important}
+#tray button{-webkit-touch-callout:none}
+@media(max-width:650px){
+ #put{min-width:6.1em}#rotatePlay{min-width:6.8em}
+ #where{min-width:54px}
+}
+@media(max-width:360px){
+ #placement,.benchActions{gap:4px}
+ #put,#rotatePlay,#tip{padding-inline:4px}
+ #where{min-width:50px}
+}
+@media(prefers-reduced-motion:reduce){#tray button,#meter{transition:none}}
+@media(max-width:355px){
+ .playingBoard .brand{font-size:0;gap:0}
+ .playingBoard #playOrder{max-width:124px}
+}
+@media(max-width:650px) and (max-height:645px){
+ body.playingBoard{min-height:550px}
+ .playingBoard #stage{top:158px;bottom:206px}
+ .benchOpts{top:calc(50% - 20px);gap:6px}
+ .benchOpts label,.benchOpts button,#clearPlay{height:35px}
+}
+/* Short landscape screens need room for the board AND a reachable tray. */
+@media(min-width:540px) and (max-height:630px){
+ body.playingBoard{min-height:320px}
+ .playingBoard header{display:flex;height:42px;padding:0 2%}
+ .playingBoard .brand{font-size:1rem}
+ .playingBoard .brand img{width:23px}
+ .playingBoard .paper{font-size:0;padding:5px;gap:0}
+ .playingBoard #tabs{height:40px;font-size:.8rem;width:auto;gap:10px}
+ .playingBoard #tabs a{padding:0 2px}
+ #quest{left:10px;top:51px;padding:5px 7px;width:153px;display:block}
+ #goalModel{display:none}
+ #playOrder{font-size:.76rem;width:100%;max-width:100%}
+ .gauge{height:6px;margin:2px 0}#playCount{font-size:.68rem}
+ .playingBoard .tools{left:10px;right:auto;top:121px;gap:7px}
+ .playingBoard .tools button{width:33px;height:32px;border-radius:8px}
+ .benchOpts{left:10px;right:auto;top:164px;transform:none;flex-direction:row;width:154px;gap:8px}
+ .benchOpts label,.benchOpts button,#clearPlay{width:45px;height:37px;gap:1px;font-size:.6rem;border-radius:8px}
+ .benchOpts svg,.tools svg{width:17px;height:17px}
+ .playingBoard #stage{inset:43px 0 157px 169px}
+ #gameDock{bottom:80px;left:169px;right:0;width:auto;transform:none;gap:8px}
+ #readout{padding:5px 9px;max-width:98%;gap:6px}
+ #playTitle,#playNote{font-size:.73rem}
+ .benchActions,#placement{gap:6px}
+ .benchActions button,.slotPicker,#put,#rotatePlay,#tip,#cancelPick{height:34px;font-size:.78rem;padding-inline:8px}
+ .slotPicker,.slotPicker button{padding:0}.slotPicker button{width:26px;height:30px;font-size:1.35rem}
+ #where{min-width:55px;font-size:.73rem}#put{min-width:6.25em}#rotatePlay{min-width:7em}
+ .playingBoard footer{height:73px}
+ #inventory{margin-bottom:8px;padding:2px;max-width:98%;gap:2px}
+ #tray{gap:4px}#tray button{height:54px;flex-basis:72px}
+ #tray svg{height:36px;margin-top:-9px}#tray button kbd{display:none}
+ #tray button b,#tray button span{bottom:5px;font-size:.65rem}
+}
+#trayLeft:disabled,#trayRight:disabled{opacity:.4;cursor:default}
+@media(min-width:540px) and (max-height:350px){
+ .benchOpts{top:161px;row-gap:6px}
+ .benchOpts label,.benchOpts button,#clearPlay{height:34px}
+}
+@media(max-width:355px){.playingBoard #playOrder{font-size:.71rem}}
