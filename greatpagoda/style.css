@@ -652,3 +652,23 @@ body.enlarged{overflow:hidden}
 #flipDetail{font-variant-numeric:tabular-nums}
 @media(max-width:740px){#flipDetail{font-size:.72rem;left:43%}}
 @media(max-width:350px){#flipDetail{font-size:.65rem}}
+
+/* Workshop output controls */
+#cutModes{display:flex;max-width:360px;background:#ece9e1;border-radius:10px;padding:4px;gap:2px}
+#cutModes button{display:flex;flex:1;justify-content:center;align-items:center;gap:6px;min-height:38px;border-radius:7px;font-size:.89rem;color:var(--muted)}
+#cutModes button[aria-pressed=true]{background:#fffefa;box-shadow:0 1px 3px #39322522;color:var(--ink)}
+#cutModes button:hover,#cutModes button[aria-pressed=true] svg{color:var(--accent)}
+#cutModes svg{width:17px;height:17px}
+#paperOutput,#stlOutput{max-width:360px}
+#paperOutput .paperControl{max-width:none}
+#printRow{margin-top:14px}
+.stlOptions{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;margin-top:15px}
+.stlOptions label{display:grid;gap:5px;color:var(--muted);font-size:.86rem;min-width:0}
+.stlOptions select{width:100%;background:transparent;color:var(--ink);border:1px solid #c7c3b9;border-radius:7px;height:42px;font:550 .94rem DM;padding:0 6px;cursor:pointer}
+#stlOutput p,#stlStatus{font-size:.86rem;line-height:1.45;color:var(--muted);margin:10px 0 0}
+#saveSTL{background:var(--accent);color:white;border-radius:26px;padding:12px 18px;font-size:.94rem;margin-top:14px}
+#saveSTL:hover{background:#973310}
+#saveSTL:disabled{opacity:.5;cursor:default}
+#stlStatus:not(:empty){display:block;color:var(--accent)}
+@media(max-height:930px){#cutPage aside{position:static}}
+@media(max-width:370px){#cutModes button{font-size:.8rem}.stlOptions{grid-template-columns:minmax(0,1fr) 119px;gap:6px}}
