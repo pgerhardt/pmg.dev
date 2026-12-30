@@ -121,3 +121,39 @@ button:disabled{opacity:.35;cursor:default}
 .guided #model{inset:9% 0 9%}
 }
 @media(max-width:390px){.brand{font-size:0;gap:0}header nav{gap:9px}#orders button span{font-size:0}#orders small{font-size:.7rem}}
+.guideNote{flex-wrap:wrap}
+#pieceName{margin-right:auto}
+.guideNote label+label{margin-left:8px}
+@media(max-width:740px){#instruction{min-height:4.3em}#action{font-size:clamp(1.65rem,8vw,2.1rem)}}
+@media(max-width:1050px){#pieceName{flex-basis:100%}.guideNote{justify-content:flex-start}}
+#cutPage{display:grid;grid-template-columns:minmax(320px,34%) minmax(0,1fr);gap:5%;align-items:start;padding:4vh 0}
+#cutPage aside{position:sticky;top:24px}
+#cutPage h1{font-size:clamp(3.6rem,5.7vw,6rem);margin:18px 0}
+#cutPage p{font-size:1.04rem;line-height:1.5}
+#presets,#cutForm,#printRow{display:flex;align-items:center;gap:9px}
+#presets{margin:23px 0 18px}
+#presets button{border:1px solid #c7c3b9;border-radius:50%;height:39px;width:39px}
+#presets [aria-current],#printCuts{color:white;background:var(--accent);border-color:var(--accent)}
+#cutForm{align-items:end;flex-wrap:wrap}
+#cutForm label{display:grid;gap:6px;color:var(--muted);font-size:.85rem}
+#cutForm input,#cutForm button{border:1px solid #c7c3b9;padding:9px 10px;border-radius:7px;color:var(--ink);background:transparent;font:500 .95rem DM;height:42px}
+#cutOrder{width:82px}#cutWidth{width:124px}
+#cutForm button:hover{border-color:var(--accent);color:var(--accent)}
+#cutSummary{margin:22px 0 16px;padding-top:17px;border-top:1px solid var(--line);font-size:.96rem;font-weight:600}
+#printRow{gap:18px;flex-wrap:wrap;font-size:.94rem}
+#printCuts{border-radius:26px;padding:12px 18px}
+#cutPage a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#cutPage details,#cutPage #customNote{margin-top:22px;font-size:.9rem;color:var(--muted)}
+#cutPage summary{cursor:pointer}#cutPage details a{display:inline-block;margin:12px 14px 0 0}
+#drawings svg{display:block;width:100%;height:auto;stroke:none;fill:initial;background:white;box-shadow:0 4px 22px #40372714;margin-bottom:22px;stroke-linecap:butt;stroke-linejoin:miter}
+#drawings{min-width:0;max-width:920px}
+@media(max-width:850px){#cutPage{grid-template-columns:minmax(0,1fr);gap:25px;padding:22px 0}#cutPage aside{position:static}#cutPage h1{font-size:3rem}#cutPage p{max-width:none}#tabs{gap:8px}#cutPage details{margin-top:16px}}
+@media(max-width:520px){#tabs{gap:6px;font-size:.81rem}.brand{font-size:0;gap:0}header nav{gap:9px}#tabs a{padding-inline:2px}#cutForm{gap:6px}#cutForm input,#cutForm button{padding-inline:7px}#cutWidth{width:110px}#cutOrder{width:68px}}
+@media(max-width:355px){#tabs{gap:4px;font-size:.75rem}#about{font-size:.75rem}.paper{padding:4px}#presets{gap:6px}}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ body.cutting,body.cutting #cutPage,body.cutting #drawings{display:block;width:100%;max-width:none;margin:0;padding:0;background:white}
+ body.cutting header,body.cutting aside,body.cutting dialog{display:none!important}
+ body.cutting #drawings svg{width:209.8mm;height:296.7mm;box-shadow:none;margin:0;break-inside:avoid;break-after:page;print-color-adjust:exact}
+ body.cutting #drawings svg:last-child{break-after:auto}
+}
