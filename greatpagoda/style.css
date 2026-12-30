@@ -224,3 +224,103 @@ button:disabled{opacity:.35;cursor:default}
 #forwardStep:hover{background:#923215}
 #animateMove:hover{color:var(--accent)}
 @media(max-width:950px){.moveControls{gap:6px}.moveControls button{padding-inline:11px}#forwardStep{min-width:5.8em}}
+/* Sky workshop */
+body.playingBoard{--navy:#203951;--rim:#1a334b;--cream:#fff9e7;--sun:#ffd25c;--mint:#83ecd2;width:100%;max-width:none;grid-template-rows:auto minmax(0,1fr) auto;min-height:100svh;height:100dvh;min-height:640px;position:relative;isolation:isolate;background:#b7e4f4;color:var(--navy)}
+.playingBoard header{background:#fffdf5;box-shadow:0 3px 0 #29486838;height:66px;padding:0 4%;border:0;z-index:4}
+.playingBoard main{position:static;display:block;min-height:0;padding:0}
+#workbench{display:contents}
+#skyWorld{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.playingBoard #stage{position:absolute;inset:calc(67px + 5vh) 0 218px;height:auto;min-height:0;z-index:0}
+.playingBoard #model{inset:0}
+.playingBoard #model:before{width:32%;bottom:-2%;height:10%;left:34%;background:radial-gradient(ellipse,#2a5c7759,transparent 67%)}
+.playingBoard #home,.playingBoard #expand,.playingBoard #hint{display:none}
+#quest,.tools,.benchOpts,#gameDock,#celebrate{position:absolute;z-index:2}
+#quest,.tools,.benchOpts,.benchActions,#inventory,#readout{display:flex;align-items:center}
+#quest,.tools button,.benchOpts label,.benchOpts button,#inventory,#readout,.benchActions button,.slotPicker{border:2px solid var(--rim);box-shadow:0 4px 0 var(--rim),0 7px 14px #16324e22,inset 0 2px #ffffff88;border-radius:12px;background:var(--cream);color:var(--navy)}
+#quest{left:2.4%;top:87px;gap:12px;padding:10px 16px 10px 9px}
+#goalModel{width:64px;height:64px;object-fit:contain}
+#playOrder{font-size:1rem;font-weight:800;color:var(--navy);padding:0 4px 0 0;letter-spacing:-.035em}
+#playCount{font-size:.79rem;font-weight:700;color:#435972}
+.gauge{height:11px;border-radius:4px;background:#cbd5d5;box-shadow:inset 0 2px #192e4c38;margin:6px 0 2px;overflow:hidden}
+#meter{border-radius:0;background:repeating-linear-gradient(90deg,#15ac88 0 13px,#159577 13px 15px)}
+.tools{right:2.4%;top:87px;gap:9px}
+.tools button,.benchOpts button,.benchOpts label{display:grid;place-items:center;width:45px;height:43px;font-weight:800;font-size:1.3rem;cursor:pointer}
+.tools svg,.benchOpts svg{stroke-width:2.15;width:22px;height:22px}
+.benchOpts{right:2.4%;top:46%;transform:translateY(-50%);flex-direction:column;gap:10px;margin:0}
+.benchOpts label,.benchOpts button,#clearPlay{font-size:.68rem;font-weight:740;text-decoration:none;width:56px;height:54px;line-height:1;align-content:center;gap:4px;margin:0;color:var(--navy)}
+.benchOpts input{position:absolute;opacity:0;width:1px;height:1px}
+.benchOpts label:has(:checked),.tools [aria-pressed=true]{background:var(--mint)}
+.benchOpts label:has(:focus-visible){outline:3px solid white}
+#workbench button:disabled{opacity:.65;cursor:default}
+#workbench button:not(:disabled):hover,.benchOpts label:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#workbench button:not(:disabled):active,.benchOpts label:active{transform:translateY(3px);box-shadow:0 1px var(--rim)}
+#gameDock{bottom:125px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:12px;width:min(94%,680px);pointer-events:none}
+#readout{background:#183047eb;border:0;box-shadow:0 3px #15294052;color:#fff;gap:10px;padding:8px 15px;border-radius:9px;font-size:.89rem;text-align:center;max-width:100%}
+#playTitle{font:800 .92rem DM;white-space:nowrap;letter-spacing:0;color:var(--sun);margin:0}
+#playNote{font-size:.89rem;font-weight:540;min-height:0;line-height:1.35;color:white}
+#playNote.clash{color:#ffb7a1}
+.benchActions{gap:10px;pointer-events:auto;flex-wrap:nowrap}
+#placement{margin:0;gap:10px}
+.benchActions button,.slotPicker,#put,#tip,#cancelPick,#rotatePlay{font:750 .98rem DM;white-space:nowrap;padding:0 16px;height:44px;border-radius:10px;color:var(--navy)}
+.slotPicker{padding:0}
+#where{min-width:66px;font-size:.85rem}
+.slotPicker button{background:none;border:none;box-shadow:none;font:700 1.7rem DM;width:34px;padding:0;height:38px}
+#put,#put:hover{background:var(--sun);padding-inline:25px;box-shadow:0 4px 0 var(--rim),inset 0 -4px #ec9f34,inset 0 3px #ffe794}
+#tip{background:#b5f0e1}
+.playingBoard footer{background:transparent;border:0;padding:0;display:flex;justify-content:center;align-items:end;height:115px;pointer-events:none;z-index:2}
+#inventory{pointer-events:auto;margin:0 auto 14px;max-width:94%;padding:6px;gap:6px;background:#28445c;box-shadow:0 4px var(--rim),inset 0 2px #57748b,0 10px 22px #17335339;border-radius:15px;min-width:0}
+#tray{gap:6px;padding:2px;scrollbar-width:none;scroll-snap-type:x proximity}
+#tray::-webkit-scrollbar{display:none}
+#tray button{scroll-snap-align:start;position:relative;display:block;padding:0;flex:0 0 94px;height:78px;color:#223b50;background:#e3e6dd;border:2px solid #122d46;box-shadow:inset 0 -4px #adbbb9,inset 0 3px #f8fbeb;border-radius:8px;transition:background .1s}
+#tray button:hover:not(:disabled){background:#fff7d7}
+#tray button[aria-pressed=true]{background:#ffedaa;box-shadow:inset 0 0 0 2px #fff6d5,inset 0 -5px #f3b549;border-color:#ffbf36;color:#273d4a}
+#tray svg{height:48px;width:94%;margin:auto}
+#tray button span,#tray button b,#tray button kbd{position:absolute;font:800 .71rem DM;line-height:1}
+#tray button span{bottom:7px;left:7px}#tray button b{right:5px;bottom:6px;color:#223b50;font-size:.82rem}
+#tray button kbd{left:5px;top:4px;color:#506476;font-size:.69rem}
+#tray button:disabled{opacity:.52}
+#trayLeft,#trayRight{margin:0;color:white;width:30px;font:700 1.7rem DM;flex-shrink:0}
+#celebrate{pointer-events:none;inset:0;overflow:hidden;z-index:3}
+#celebrate i{position:absolute;width:9px;height:9px;border-radius:1px}
+.playingBoard.carrying #model{outline:none}
+@media(max-width:850px){
+#quest{padding:7px 10px;gap:5px}#goalModel{width:48px;height:48px}#playOrder{font-size:.87rem}
+.tools{gap:6px}.tools button{height:37px;width:37px}
+.benchOpts label,.benchOpts button,#clearPlay{width:47px;height:48px;font-size:.61rem}
+.benchOpts svg,.tools svg{height:18px;width:18px}
+#tray button{flex-basis:82px;height:72px}#tray svg{height:43px}
+}
+@media(max-width:650px){
+body.playingBoard{min-height:645px}
+.playingBoard header{height:auto;padding:7px 4% 0}
+#quest,.tools{top:96px}#quest{left:3%;gap:4px;padding:6px 8px}
+#goalModel{width:34px;height:34px}#playOrder{font-size:.77rem}
+.gauge{height:7px;margin:3px 0 0}#playCount{font-size:.69rem}
+.tools{right:3%;gap:5px}.tools button{width:32px;height:34px;font-size:1rem;border-radius:8px}
+.benchOpts{right:2%;gap:8px;top:45%}.benchOpts label,.benchOpts button,#clearPlay{width:39px;height:39px;border-radius:8px;gap:1px;font-size:.55rem}
+.playingBoard #stage{inset:165px 38px 200px 0}
+#gameDock{bottom:110px;width:98%;gap:10px}#readout{max-width:94%;padding:7px 10px;gap:7px}
+#playTitle,#playNote{font-size:.78rem}
+#placement,.benchActions{gap:6px}
+.benchActions button,#tip,#put,#rotatePlay,#cancelPick,.slotPicker{padding-inline:9px;height:39px;font-size:.82rem;border-radius:8px}
+.slotPicker,.slotPicker button{padding:0}#where{font-size:.7rem;min-width:48px}.slotPicker button{width:25px;font-size:1.4rem;height:34px}
+.playingBoard footer{height:101px}#inventory{margin-bottom:11px;padding:4px;gap:2px;max-width:98%}
+#tray{gap:4px}#tray button{flex-basis:77px;height:70px}#tray button kbd{display:none}#trayLeft,#trayRight{width:19px}
+}
+@media(max-width:375px){#goalModel{display:none}#tip,#put,#rotatePlay{padding-inline:6px;font-size:.75rem}.tools button{width:29px}.slotPicker button{width:21px}}
+@media(min-width:581px) and (max-width:650px){.playingBoard header{height:66px;padding-top:0}}
+.playingBoard .tools button{width:45px;text-decoration:none;margin:0;font:800 1.2rem DM;color:var(--navy)}
+#rotatePlay,#tip,#cancelPick{border:2px solid var(--rim)}
+#quest.won{background:#fff3c1}
+#quest.won .gauge{background:#f7b937}
+#quest.won #meter{background:#edac26}
+#skyWorld[data-order="2"]{filter:hue-rotate(-12deg) saturate(1.08)}
+#skyWorld[data-order="3"]{filter:hue-rotate(17deg)}
+#skyWorld[data-order="4"]{filter:sepia(.19) saturate(1.45)}
+#skyWorld[data-order="5"]{filter:hue-rotate(-18deg) saturate(1.1)}
+#skyWorld[data-order="6"]{filter:hue-rotate(28deg) saturate(1.24)}
+#workbench button:focus-visible,#tray button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+@media(max-width:850px){.playingBoard .tools button{width:37px}}
+@media(max-width:650px){.playingBoard .tools button{width:32px}.playingBoard .tools{gap:5px}#playOrder{max-width:140px}}
+@media(max-width:390px){#goalModel{display:none}.playingBoard .tools button{width:30px}#playOrder{max-width:132px}}
+@media(max-height:730px) and (min-width:651px){.benchOpts{gap:7px}.benchOpts label,.benchOpts button,#clearPlay{height:43px}.playingBoard #stage{top:91px;bottom:210px}}
