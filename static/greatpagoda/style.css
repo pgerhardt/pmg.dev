@@ -6,7 +6,7 @@ button,a{color:inherit;font:inherit;font-weight:550;background:none;border:0;cur
 button:hover,a:hover{color:var(--accent)}
 button:focus-visible,a:focus-visible,input:focus-visible,#model:focus-visible{outline:3px solid #c86c48;outline-offset:4px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-header,nav,.brand,.paper,.transport,#play,#hint,#chapters button{display:flex;align-items:center}
+header,nav,.brand,.paper,.transport,#play,#hint,:is(#chapters,#orders) button{display:flex;align-items:center}
 header{justify-content:space-between;height:clamp(76px,10.5vh,110px);border-bottom:1px solid var(--line)}
 .brand{gap:11px;font-size:1.4rem;letter-spacing:-.05em;font-weight:720}
 header nav{gap:32px;font-size:.96rem}.paper{gap:10px;border:1px solid #c8c4ba;border-radius:40px;padding:11px 19px}
@@ -38,15 +38,15 @@ footer{position:relative;padding:clamp(15px,2.5vh,32px) 0 clamp(21px,3.5vh,44px)
 #seek{position:absolute;appearance:none;-webkit-appearance:none;width:100%;left:0;top:-10px;height:20px;margin:0;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--pct,0%),var(--line) 0) center/100% 2px no-repeat}
 #seek::-webkit-slider-thumb{appearance:none;background:var(--accent);width:10px;height:10px;border-radius:100%}
 #seek::-moz-range-thumb{background:var(--accent);width:10px;height:10px;border:none;border-radius:100%}
-#chapters{display:grid;grid-template-columns:repeat(5,1fr)}
-#chapters button{gap:clamp(6px,1vw,20px);text-align:left;justify-content:center;font-size:clamp(1rem,1.27vw,1.35rem);letter-spacing:-.028em;position:relative}
-#chapters button+button:before{content:"";position:absolute;left:0;height:70%;width:1px;background:var(--line)}
-#chapters img{width:clamp(55px,5.7vw,99px);transition:transform .22s}#chapters button:hover img{transform:translateY(-4px)}
+:is(#chapters,#orders){display:grid;grid-template-columns:repeat(5,1fr)}
+:is(#chapters,#orders) button{gap:clamp(6px,1vw,20px);text-align:left;justify-content:center;font-size:clamp(1rem,1.27vw,1.35rem);letter-spacing:-.028em;position:relative}
+:is(#chapters,#orders) button+button:before{content:"";position:absolute;left:0;height:70%;width:1px;background:var(--line)}
+:is(#chapters,#orders) img{width:clamp(55px,5.7vw,99px);transition:transform .22s}:is(#chapters,#orders) button:hover img{transform:translateY(-4px)}
 small{display:block;color:var(--muted);font-size:.77rem;letter-spacing:.08em;margin-bottom:5px;font-variant-numeric:tabular-nums}
 [aria-current], [aria-current] small{color:var(--accent)}
 dialog{width:min(92vw,580px);background:var(--bg);border:0;padding:clamp(24px,4vw,52px);color:inherit;border-radius:15px}
 dialog::backdrop{background:#18130d77}dialog h2{font-size:2.6rem;margin:.5em 0}dialog p{font-size:1rem;max-width:none;margin:1em 0}dialog a{display:block;color:var(--accent);margin-top:10px}#close{position:absolute;top:12px;right:20px;font-size:1.7rem}
-@media(max-width:950px){body{width:92%}#copy{padding:0}#chapters button{gap:4px;font-size:.93rem}#chapters img{width:48px}h1{font-size:8.9vw}#chapters small{margin-bottom:1px}}
+@media(max-width:950px){body{width:92%}#copy{padding:0}:is(#chapters,#orders) button{gap:4px;font-size:.93rem}:is(#chapters,#orders) img{width:48px}h1{font-size:8.9vw}:is(#chapters,#orders) small{margin-bottom:1px}}
 @media(max-width:740px){
 body{width:90%}header{height:64px}.brand{font-size:1.15rem;gap:7px}.brand img{width:25px}header nav{gap:15px;font-size:.85rem}.paper{padding:8px 12px;gap:6px}.paper svg{width:16px}
 main{grid-template-columns:1fr;grid-template-rows:auto minmax(260px,1fr);padding:24px 0 15px;gap:6px;min-height:0}
@@ -55,10 +55,10 @@ h1,h1.inner{font-size:clamp(2.6rem,11vw,4.7rem);margin:12px 0;line-height:1.04}h
 p{font-size:1.02rem;line-height:1.42;max-width:34em}
 .transport{margin-top:16px;gap:15px}#play{padding:11px 19px;font-size:.95rem;gap:7px}#play svg{width:14px}
 #stage{min-height:260px}#model{inset:-1% 0 7%}#hint{font-size:.8rem;bottom:0}#expand{width:34px;height:34px}
-#chapters button{flex-direction:column;gap:2px;font-size:clamp(.675rem,2.7vw,.85rem);text-align:center}#chapters img{width:clamp(42px,12vw,65px)}#chapters small{display:none}#chapters button+button:before{display:none}footer{padding:12px 0 18px}
+:is(#chapters,#orders) button{flex-direction:column;gap:2px;font-size:clamp(.675rem,2.7vw,.85rem);text-align:center}:is(#chapters,#orders) img{width:clamp(42px,12vw,65px)}:is(#chapters,#orders) small{display:none}:is(#chapters,#orders) button+button:before{display:none}footer{padding:12px 0 18px}
 }
-@media(max-width:740px){#chapters button{font-size:clamp(.72rem,3.12vw,.92rem)}#chapters img{width:clamp(42px,13vw,66px)}}
-@media(max-width:365px){header nav{gap:10px}.paper{padding:7px 9px}.paper svg{display:none}#chapters button{font-size:.65rem}}
+@media(max-width:740px){:is(#chapters,#orders) button{font-size:clamp(.72rem,3.12vw,.92rem)}:is(#chapters,#orders) img{width:clamp(42px,13vw,66px)}}
+@media(max-width:365px){header nav{gap:10px}.paper{padding:7px 9px}.paper svg{display:none}:is(#chapters,#orders) button{font-size:.65rem}}
 #model{touch-action:none}
 #model canvas{display:block;width:100%;height:100%}
 #phase{position:absolute;right:0;top:2%;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;pointer-events:none}
@@ -80,3 +80,44 @@ p{font-size:1.02rem;line-height:1.42;max-width:34em}
 .large #steps{top:3vh;right:4vw}
 #steps:has([hidden]){display:none}
 @media(max-width:740px){#steps{top:-3px}#steps #phase{min-width:94px}#model{inset:4% 0 7%}}
+[hidden]{display:none!important}
+#tabs{margin:0 auto 0 5%;height:100%;gap:25px}
+#tabs a{display:grid;align-items:center;height:100%;border-bottom:2px solid transparent;padding:2px 4px 0}
+#tabs [aria-current]{border-color:currentColor}
+#orders{grid-template-columns:repeat(6,minmax(0,1fr))}
+body.guided footer{border-top:1px solid var(--line)}
+#guide{width:94%;max-width:490px;padding-left:4%;min-width:0}
+.switch,.guideMeta,.moveControls,.guideNote,.guideNote label{display:flex;align-items:center}
+.switch{padding:4px;background:#eae7df;border-radius:30px;width:max-content}
+.switch button{border-radius:24px;padding:8px 19px;font-size:.93rem}
+.switch [aria-pressed=true]{background:var(--bg);color:var(--accent);box-shadow:0 1px 4px #30201020}
+.guideMeta,.guideNote{justify-content:space-between;gap:6px}
+.guideMeta{margin-top:clamp(22px,4vh,50px);border-bottom:1px solid var(--line);padding-bottom:10px}
+#orderName{color:var(--accent);font-size:.82rem;text-transform:uppercase;letter-spacing:.09em;font-weight:650}
+#jump{width:9em;font:550 .94rem DM;background:transparent;color:var(--ink);cursor:pointer;border:none;text-align:right}
+#action{font-size:clamp(2.5rem,4.4vw,4.8rem);margin:20px 0 12px;line-height:1.03}
+#instruction{font-size:clamp(1rem,1.35vw,1.25rem);min-height:4.65em;max-width:none}
+.moveControls{margin-top:20px;gap:10px}
+.moveControls button{padding:12px 19px;border:1px solid #ccc7bd;border-radius:30px}
+#animateMove{background:var(--accent);color:white;border-color:var(--accent);min-width:8em}
+#forwardStep{margin-left:auto}
+button:disabled{opacity:.35;cursor:default}
+#scrub{width:100%;margin:17px 0 10px;cursor:pointer}
+#guide input{accent-color:var(--accent)}
+.guideNote{font-size:.9rem;color:var(--muted)}
+.guideNote label{cursor:pointer;gap:4px;white-space:nowrap}
+#pieceName{color:#006961;font-weight:600}
+#pieceName.key{color:var(--accent)}
+.guided #model{inset:5% 0 7%}
+@media(max-width:950px){#guide{padding:0;width:98%}.moveControls button{padding:11px 14px}.guideMeta{flex-wrap:wrap}#orderName,#jump{font-size:.78rem}}
+@media(max-width:740px){
+#tabs{gap:10px;margin:0 auto}.paper{font-size:0;padding:7px;gap:0}.paper svg{display:block;width:19px}
+.guided main{padding-top:14px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(280px,1fr)}
+#guide{width:100%;max-width:none}.switch button{padding:5px 13px;font-size:.84rem}
+.guideMeta{margin-top:11px;padding-bottom:6px}#action{font-size:2.1rem;margin:10px 0 6px}#instruction{min-height:3em;font-size:.98rem}
+.moveControls{margin-top:10px;font-size:.9rem}.moveControls button{padding:9px 14px}#scrub{margin:9px 0 3px}
+.guideNote{font-size:.8rem}#orders small{display:block;letter-spacing:0;font-size:.65rem;text-transform:none}
+#orders button{font-size:clamp(.61rem,2.6vw,.85rem)}#orders img{width:min(12vw,55px)}
+.guided #model{inset:9% 0 9%}
+}
+@media(max-width:390px){.brand{font-size:0;gap:0}header nav{gap:9px}#orders button span{font-size:0}#orders small{font-size:.7rem}}

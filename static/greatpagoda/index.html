@@ -13,6 +13,7 @@
 </head>
 <body>
 <header><a class="brand" href="https://pmg.dev/"><img src="mark.svg" width="32" height="34" alt="">pmg.dev</a>
+<nav id="tabs" aria-label="Explore"><a href="#story" aria-current="page">Story</a><a href="#solver">Solver</a></nav>
 <nav><button id="about">About</button><a class="paper" href="paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Read the paper</a></nav></header>
 <main>
 <section id="copy">
@@ -20,6 +21,14 @@
 <h1 id="title">The Great <br>Pagoda</h1>
 <p id="text">There are <b>110,592</b> ways to fit 51 wooden bars together. How many come apart if you can only slide the pieces?</p>
 <div class="transport"><button id="play"><svg viewBox="0 0 20 20"><path d="M4 2.8v14.4L17 10Z"/></svg><span>Play story</span></button><span id="clock">0:00 / 2:46</span><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="restart" aria-label="Restart story" title="Restart story" hidden><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button></div>
+</section>
+<section id="guide" hidden aria-label="Step-by-step solver">
+<div class="switch"><button id="outward">Take apart</button><button id="inward">Build</button></div>
+<div class="guideMeta"><span id="orderName"></span><select id="jump" aria-label="Jump to step"></select></div>
+<div aria-live="polite"><h1 id="action"></h1><p id="instruction"></p></div>
+<div class="moveControls"><button id="backStep" aria-label="Previous step">←</button><button id="animateMove">Play move</button><button id="forwardStep">Next →</button></div>
+<input type="range" min="0" max="1000" value="0" id="scrub" aria-label="Move progress">
+<div class="guideNote"><span id="pieceName"></span><label><input type="checkbox" id="ghost"> X-ray</label></div>
 </section>
 <section id="stage" aria-label="Interactive 3D illustration">
 <div id="model" tabindex="0" aria-label="Drag or use the left and right keys to rotate the wooden puzzle"></div>
@@ -37,10 +46,19 @@
 <button><img src="p9.webp" alt=""><span><small>00:36</small>9 pieces</span></button>
 <button><img src="p19.webp" alt=""><span><small>01:05</small>19 pieces</span></button>
 <button><img src="p51.webp" alt=""><span><small>01:42</small>51 pieces</span></button>
+</nav>
+<nav id="orders" hidden aria-label="Puzzle order">
+<button><img src="p3.webp" alt=""><span><small>Order 1</small>3 pieces</span></button>
+<button><img src="p9.webp" alt=""><span><small>Order 2</small>9 pieces</span></button>
+<button><img src="p19.webp" alt=""><span><small>Order 3</small>19 pieces</span></button>
+<button><img src="p33.webp" alt=""><span><small>Order 4</small>33 pieces</span></button>
+<button><img src="p51.webp" alt=""><span><small>Order 5</small>51 pieces</span></button>
+<button><img src="p73.webp" alt=""><span><small>Order 6</small>73 pieces</span></button>
 </nav></footer>
 <dialog id="info"><button id="close" aria-label="Close">×</button><div class="eyebrow">About this essay</div><h2>The Great Pagoda</h2>
 <p>Paul Michael Gerhardt’s paper asks which arrangements of notched wooden bars can actually come apart. Start with three bars and work up to 51. Drag to rotate, scroll to zoom, or slow the story to study a move. The comma and period keys step backward and forward.</p>
 <p>The paper also gives shortest solutions and explains why flipping two bars can save a move. The illustrations use its 3D geometry. The exploded views are diagrams. Each disassembly follows a collision-checked path, and each rebuild retraces it. In larger puzzles, removed bars fade from view. The three-piece key has slightly trimmed ends so it can turn.</p>
+<p>The Solver shows one checked arrangement per order. Bar numbers refer to that arrangement. The letters and lengths match the stock in the paper. Use Reset view for directions, or X-ray to see through the surrounding wood. A half-width is half the thickness of a square end. Build runs the same steps backward.</p>
 <p>BurrTools independently checked the paper’s slide-only count twice. The model allows groups to move along the three axes. A separate calculation tests a quarter-turn of the key with extra clearance.</p>
 <a href="paper.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a> <a href="evidence.zip" download>Download solver records (ZIP)</a></dialog>
 <script src="story.js" defer></script>
