@@ -563,3 +563,92 @@ body.enlarged{overflow:hidden}
  #guide .moveControls button{padding-inline:10px}
  #guide #forwardStep{min-width:8.6em}
 }
+
+/* Optional hands-on chapter. The ten switches share the main 3D stage. */
+#exploreFlips,.returnStory{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:650;font-size:.94rem}
+#exploreFlips{margin-top:17px}
+#exploreFlips:hover,.returnStory:hover{text-decoration:underline;text-underline-offset:4px}
+#flipPanel{width:96%;max-width:510px;min-width:0;padding-left:4%}
+#flipPanel h1{font-size:clamp(2.7rem,5.3vw,5.3rem);margin:.35em 0 .25em}
+#flipPanel p{max-width:none;font-size:clamp(1rem,1.29vw,1.24rem);line-height:1.42}
+.flipRow,#flipTools{display:flex;align-items:center;gap:16px}
+.flipRow:first-of-type{justify-content:space-between;margin-top:24px}
+#lead button{padding:6px 15px}
+#layoutNo{font-size:.93rem;font-variant-numeric:tabular-nums;color:#076b62}
+#bits{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:15px 0 20px}
+#bits button{height:46px;border:1px solid #c8c4ba;border-radius:7px;font:650 1.21rem monospace;background:#fffdf7}
+#bits button[aria-pressed=true]{color:white;background:#00766b;border-color:#00766b}
+#bits .focusedBit{outline:2px solid var(--accent);outline-offset:1px}
+#bits button:focus-visible{outline:3px solid #235891;outline-offset:2px}
+#flipAgain{background:var(--accent);color:white;border-radius:28px;padding:13px 23px;min-width:145px}
+#flipReset{font-size:.9rem}
+#flipPanel #flipResult{margin-top:14px;min-height:3em;font-size:.95rem;color:var(--muted)}
+#flipTools,#flipDetail{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#flipTools{top:3%;font-size:.9rem;justify-content:center;width:100%}
+#flipTools label{cursor:pointer}#flipTools input{accent-color:var(--accent)}
+#flipDetail{bottom:9%;color:#00685d;font-size:.9rem;font-weight:650}
+.flipping #expand,.flipping #largeControls{display:none}
+.flipping #home{right:0}
+.flipping #model{inset:12% 0 14%}
+.flipping footer{border-top:1px solid var(--line)}
+#flipSummary{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+#flipSummary div{display:grid;align-content:start;gap:6px}
+#flipSummary strong{font:600 clamp(1.4rem,2.3vw,2.1rem) DM;letter-spacing:-.04em;color:var(--accent)}
+#flipSummary span{font-size:.91rem;line-height:1.38;color:#504d46;max-width:23em}
+@media(max-width:950px){
+ #flipPanel{padding:0;width:100%}#lead button{padding:5px 10px}
+ #flipTools .switch button{padding:7px 11px;font-size:.84rem}
+ #flipTools{gap:7px;font-size:.8rem}
+ #layoutNo{font-size:.8rem}
+ #bits{gap:4px}#bits button{font-size:1rem;height:39px}
+}
+@media(max-width:740px),(max-height:650px){
+ #exploreFlips,.returnStory{font-size:.83rem}#exploreFlips{margin-top:8px}
+ .flipping main{padding-block:10px;gap:0}
+ #flipPanel{max-width:none;padding:0;width:100%}
+ #flipPanel h1{font-size:2.15rem;margin:7px 0}
+ #flipPanel p{font-size:.92rem;line-height:1.34}
+ #flipPanel #flipResult{font-size:.8rem;margin-top:8px;min-height:2.7em}
+ .flipRow:first-of-type{margin-top:10px}
+ #lead button{padding:4px 10px;font-size:.78rem}
+ #bits{margin:9px 0 12px}#bits button{height:35px;padding:0}
+ #flipAgain{padding:9px 15px;min-width:115px;font-size:.87rem}
+ #flipTools{top:0}
+ #flipDetail{bottom:2%;font-size:.8rem}
+ .flipping #hint{display:none}
+ body.flipping #stage:not(.large) #model{inset:38px 0 33px}
+ #flipSummary{gap:10px}
+ #flipSummary span{font-size:.75rem}
+ #flipSummary strong{font-size:1.22rem}
+}
+@media(max-width:385px),(min-width:540px) and (max-width:700px) and (max-height:650px){
+ #flipTools .switch button{padding:6px 7px;font-size:.74rem}
+ #flipTools{font-size:.72rem;gap:4px}
+ #flipSummary span{font-size:.7rem}
+ .flipRow{gap:4px}
+ #lead button{padding:4px 8px}
+ #layoutNo{font-size:.72rem}
+}
+@media(min-width:540px) and (max-height:650px){
+ body.flipping:not(.playingBoard) main{grid-template-columns:44% 54%;gap:2%}
+ #flipPanel h1{font-size:1.6rem}
+ #flipPanel p{font-size:.8rem}
+ body.flipping:not(.playingBoard) #stage{height:100%;min-height:260px}
+ #flipPanel #flipResult{min-height:0}
+}
+.paperControl{display:grid;max-width:310px;gap:5px;margin-top:15px;color:var(--muted);font-size:.86rem}
+#paperSize{background:transparent;color:var(--ink);border:1px solid #c7c3b9;border-radius:7px;height:42px;font:550 .94rem DM;padding:0 9px;cursor:pointer}
+#cutPage #paperDetails{margin-top:6px;font-size:.81rem;color:var(--muted)}
+#cutSummary{margin-top:14px;padding-top:13px}
+#makePDF{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#pdfStatus:empty{display:none}
+#cutPage aside{top:12px}
+@media(max-height:745px){#cutPage aside{position:static}}
+@media print{body.cutting #drawings svg{margin:auto}}
+#bits button{position:relative}
+#bits button.visitedBit:after{content:"";position:absolute;bottom:3px;left:50%;margin-left:-2px;width:4px;height:4px;background:currentColor;border-radius:50%}
+#bits button:hover{border-color:#01796b;box-shadow:0 1px 3px #1d543a33}
+#flipAgain:hover{background:#923215}
+#flipDetail{font-variant-numeric:tabular-nums}
+@media(max-width:740px){#flipDetail{font-size:.72rem;left:43%}}
+@media(max-width:350px){#flipDetail{font-size:.65rem}}
